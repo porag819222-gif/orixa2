@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIXA :: Explore &amp; Search</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="boot-screen">
+  <div class="boot-lines">
+    <div>&gt; booting <b>ORIXA::root</b></div>
+    <div>&gt; loading <i>search.py</i> ...</div>
+    <div>&gt; indexing local resources ...</div>
+    <div>&gt; welcome back, operator.</div>
+  </div>
+  <div class="boot-bar"><span></span></div>
+</div>
+
+<div class="cursor-glow"></div>
+
+<canvas id="matrix"></canvas>
+<div class="vignette"></div>
+<div class="scanlines"></div>
+
+<header class="topnav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>ORIXA<span>::</span>root</div>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="importance.html">Why Code</a>
+      <a href="explore.html" class="active">Explore &amp; Search</a>
+      <a href="extras.html">Extras</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="pagehead-split">
+    <div class="ph-text">
+      <div class="eyebrow">search the code-verse</div>
+      <h1 class="display" style="font-size:clamp(2rem,5vw,3.2rem);">Explore &amp; Search</h1>
+      <p class="sub">
+        Type a language, tool, or topic. Results are pulled straight from a hand-picked library of
+        docs, courses, and communities — shown right here, no tab-hopping required.
+      </p>
+    </div>
+    <div class="hero-visual">
+      <svg class="mockup" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+          <linearGradient id="winGrad3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d1526"/>
+            <stop offset="100%" stop-color="#080d18"/>
+          </linearGradient>
+        </defs>
+        <circle class="glow-blob" cx="450" cy="70" r="120" fill="#FF3EA5" filter="url(#blur3)" opacity="0.3"/>
+        <circle class="glow-blob" cx="80" cy="330" r="100" fill="#4CF3FF" filter="url(#blur3)" opacity="0.28"/>
+        <rect x="10" y="10" width="540" height="360" rx="14" fill="url(#winGrad3)" stroke="#4CF3FF" stroke-opacity="0.25"/>
+        <rect x="10" y="10" width="540" height="38" rx="14" fill="#0f1a2e"/>
+        <rect x="10" y="34" width="540" height="14" fill="#0f1a2e"/>
+        <circle cx="34" cy="29" r="6" fill="#ff5f56"/><circle cx="54" cy="29" r="6" fill="#ffbd2e"/><circle cx="74" cy="29" r="6" fill="#27c93f"/>
+        <text x="280" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#6b83a8">search.py</text>
+        <text x="34" y="90" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#FF3EA5">def</tspan><tspan> find(topic):</tspan></text>
+        <text x="34" y="120" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#FF3EA5">  return</tspan><tspan> [</tspan><tspan fill="#FFC24C">"docs"</tspan><tspan>, </tspan><tspan fill="#FFC24C">"courses"</tspan><tspan>,</tspan></text>
+        <text x="34" y="148" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan>          </tspan><tspan fill="#FFC24C">"communities"</tspan><tspan>]</tspan></text>
+        <text x="34" y="188" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#4CF3FF">find</tspan><tspan>(</tspan><tspan fill="#FFC24C">"python"</tspan><tspan>)</tspan></text>
+        <rect x="30" y="220" width="500" height="1" fill="#4CF3FF" opacity="0.12"/>
+        <text x="34" y="250" font-family="JetBrains Mono, monospace" font-size="13" fill="#6b83a8">// built by Orixa</text>
+        <rect x="34" y="272" width="220" height="10" rx="5" fill="#FF3EA5" opacity="0.16"/>
+        <rect x="34" y="290" width="160" height="10" rx="5" fill="#4CF3FF" opacity="0.16"/>
+        <rect x="34" y="308" width="260" height="10" rx="5" fill="#FFC24C" opacity="0.14"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="term-bar">
+      <i></i><i></i><i></i>
+      <span>orixa@root: ~/search</span>
+    </div>
+    <div class="term-body">
+      <div class="prompt-line">
+        <span class="p1">orixa&gt;</span>
+        <input id="query" type="text" placeholder="try: python, react, git, algorithms..." autocomplete="off">
+        <button class="go-btn" onclick="runSearch()">RUN ▶</button>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip active" data-cat="all">all</button>
+        <button class="chip" data-cat="languages">languages</button>
+        <button class="chip" data-cat="frameworks">frameworks</button>
+        <button class="chip" data-cat="docs">docs &amp; reference</button>
+        <button class="chip" data-cat="practice">practice</button>
+        <button class="chip" data-cat="video">video learning</button>
+        <button class="chip" data-cat="community">communities</button>
+        <button class="chip" data-cat="tools">tools</button>
+      </div>
+      <div class="hint">press <kbd>Enter</kbd> to search · results update live as you type or switch category</div>
+
+      <div id="results"></div>
+    </div>
+  </div>
+
+  <div class="vault reveal">
+    <div class="section-head" style="text-align:center;">
+      <div class="kicker">local cache // do not delete</div>
+      <h2>Some frames from the feed</h2>
+    </div>
+    <div class="vault-grid">
+      <div class="vault-item">
+        <img data-key="atom" alt="Silhouette holding a glowing atom, surrounded by mathematical formulas">
+        <div class="vault-cap">
+          <span class="vtag">IMG_01 · logic</span>
+          <h4>The Atom</h4>
+          <p>Every program starts as an idea built on the same rules as physics — atoms of logic, stacked into something bigger.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="hand" alt="A human hand reaching toward a glowing hand made of stars and circuitry">
+        <div class="vault-cap">
+          <span class="vtag">IMG_02 · interface</span>
+          <h4>The Handshake</h4>
+          <p>The exact handoff this whole site is built around — a human hand meeting something made entirely of code.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="eye" alt="A cybernetic eye embedded in a glowing circuit-board cityscape">
+        <div class="vault-cap">
+          <span class="vtag">IMG_03 · surveillance</span>
+          <h4>The Watching Eye</h4>
+          <p>Data, security, and the quiet stream of information running underneath every site you've ever opened.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="hacker" alt="Silhouette of a person at a desk facing a wall of glowing monitors and data">
+        <div class="vault-cap">
+          <span class="vtag">IMG_04 · the operator</span>
+          <h4>The Operator</h4>
+          <p>One person, a wall of screens, a stream of data — what "hacking and coding" actually looks like from the chair.</p>
+        </div>
+      </div>
+    </div>
+    <p class="vault-note">Baked straight into the page as <b>data</b> — this gallery keeps working even if the original picture files are deleted from your computer.</p>
+  </div>
+
+  <div class="globe-section reveal">
+    <div class="section-head" style="text-align:center;">
+      <div class="kicker">the ripple effect</div>
+      <h2>Code doesn't stay local</h2>
+    </div>
+    <p class="sub" style="max-width:560px; margin:0 auto;">Every search you run here points at real tools other people are running right now, on machines scattered everywhere.</p>
+    <div class="globe-wrap magenta">
+      <div class="globe-glow"></div>
+      <div class="globe-spin">
+        <div class="ring m1"></div><div class="ring m2"></div><div class="ring m3"></div>
+        <div class="ring m4"></div><div class="ring m5"></div><div class="ring m6"></div>
+        <div class="ring p1"></div><div class="ring p2"></div><div class="ring p3"></div>
+        <div class="ring p4"></div><div class="ring p5"></div>
+        <div class="globe-core"></div>
+      </div>
+      <div class="globe-overlay">
+        <svg viewBox="0 0 380 380">
+          <path d="M60,150 Q190,40 320,120" />
+          <path d="M70,270 Q190,340 300,250" />
+          <path d="M40,200 Q190,150 340,190" />
+          <path d="M120,60 Q190,190 260,320" />
+        </svg>
+        <div class="node" style="left:16%; top:38%;"></div>
+        <div class="node" style="left:84%; top:30%;"></div>
+        <div class="node" style="left:20%; top:70%;"></div>
+        <div class="node" style="left:78%; top:66%;"></div>
+        <div class="node" style="left:50%; top:14%;"></div>
+        <div class="node" style="left:50%; top:86%;"></div>
+      </div>
+    </div>
+    <p class="globe-caption">Docs, repos, and communities you search for here are <b>hosted across thousands of servers worldwide</b> — this search bar is a tiny window into that whole network.</p>
+  </div>
+</div>
+
+<div class="lightbox">
+  <div class="lightbox-close">close ✕</div>
+  <img src="" alt="">
+</div>
+
+<footer>
+  <div>
+    <div class="f-brand">ORIXA<span>::</span>root</div>
+    <p>Built as a love letter to the command line — matrix rain, 3D tilt effects,
+      and every coding resource you actually need.</p>
+  </div>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="importance.html">Why Code</a>
+    <a href="explore.html">Explore</a>
+    <a href="extras.html">Extras</a>
+  </div>
+</footer>
+<div class="watermark">crafted by <b>Orixa</b></div>
+
+<script src="assets.js"></script>
+<script src="script.js"></script>
+<script src="data.js"></script>
+<script>
+  let activeCat = 'all';
+  const chips = document.querySelectorAll('.chip');
+  const input = document.getElementById('query');
+  const resultsEl = document.getElementById('results');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      activeCat = chip.dataset.cat;
+      render();
+    });
+  });
+
+  input.addEventListener('input', render);
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') render(); });
+
+  function runSearch(){ render(); }
+
+  function score(item, q){
+    if(!q) return 1;
+    const hay = (item.title + ' ' + item.source + ' ' + item.desc + ' ' + item.tags.join(' ') + ' ' + item.cat).toLowerCase();
+    if(!hay.includes(q)) return 0;
+    let s = 1;
+    if(item.title.toLowerCase().includes(q)) s += 3;
+    if(item.tags.some(t => t.toLowerCase().includes(q))) s += 2;
+    return s;
+  }
+
+  function render(){
+    const q = input.value.trim().toLowerCase();
+    let items = ORIXA_RESOURCES.filter(r => activeCat === 'all' || r.cat === activeCat);
+    items = items
+      .map(r => ({ r, s: score(r, q) }))
+      .filter(x => x.s > 0)
+      .sort((a,b) => b.s - a.s)
+      .map(x => x.r);
+
+    resultsEl.innerHTML = '';
+
+    if(items.length === 0){
+      resultsEl.innerHTML = `
+        <div class="empty-state">
+          No local matches for <b>"${escapeHtml(input.value)}"</b> yet.<br>
+          Try a broader term like <b>python</b>, <b>react</b>, <b>git</b>, or <b>algorithms</b> —
+          or switch categories above.
+        </div>`;
+      return;
+    }
+
+    items.slice(0, 20).forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'result-card';
+      card.innerHTML = `
+        <div class="result-top">
+          <span class="result-title">${escapeHtml(r.title)}</span>
+          <span class="result-src">${escapeHtml(r.source)}</span>
+        </div>
+        <div class="result-desc">${escapeHtml(r.desc)}</div>
+        <div class="result-tags">${r.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>
+        <a class="result-link" href="${r.url}" target="_blank" rel="noopener">open resource →</a>
+      `;
+      resultsEl.appendChild(card);
+    });
+  }
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  render();
+</script>
+</body>
+</html>

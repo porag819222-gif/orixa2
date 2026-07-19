@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIXA :: Why Code Matters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="boot-screen">
+  <div class="boot-lines">
+    <div>&gt; booting <b>ORIXA::root</b></div>
+    <div>&gt; loading <i>why-code.md</i> ...</div>
+    <div>&gt; decrypting page assets ...</div>
+    <div>&gt; welcome back, operator.</div>
+  </div>
+  <div class="boot-bar"><span></span></div>
+</div>
+
+<div class="cursor-glow"></div>
+
+<canvas id="matrix"></canvas>
+<div class="vignette"></div>
+<div class="scanlines"></div>
+
+<header class="topnav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>ORIXA<span>::</span>root</div>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="importance.html" class="active">Why Code</a>
+      <a href="explore.html">Explore &amp; Search</a>
+      <a href="extras.html">Extras</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="pagehead-split">
+    <div class="ph-text">
+      <div class="eyebrow">the case for learning to code</div>
+      <h1 class="display" style="font-size:clamp(2rem,5vw,3.2rem);">Why Coding Matters</h1>
+      <p class="sub">
+        Code isn't just a career skill anymore — it's a way of thinking. Here's why picking it up
+        pays off no matter what you end up building.
+      </p>
+    </div>
+    <div class="hero-visual">
+      <svg class="mockup" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="blur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+          <linearGradient id="winGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0d1526"/>
+            <stop offset="100%" stop-color="#080d18"/>
+          </linearGradient>
+        </defs>
+        <circle class="glow-blob" cx="450" cy="70" r="120" fill="#FFC24C" filter="url(#blur2)" opacity="0.3"/>
+        <circle class="glow-blob" cx="80" cy="330" r="100" fill="#4CF3FF" filter="url(#blur2)" opacity="0.28"/>
+        <rect x="10" y="10" width="540" height="360" rx="14" fill="url(#winGrad2)" stroke="#4CF3FF" stroke-opacity="0.25"/>
+        <rect x="10" y="10" width="540" height="38" rx="14" fill="#0f1a2e"/>
+        <rect x="10" y="34" width="540" height="14" fill="#0f1a2e"/>
+        <circle cx="34" cy="29" r="6" fill="#ff5f56"/><circle cx="54" cy="29" r="6" fill="#ffbd2e"/><circle cx="74" cy="29" r="6" fill="#27c93f"/>
+        <text x="280" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#6b83a8">why-code.md</text>
+        <text x="34" y="90" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#FFC24C"># Why Code</tspan></text>
+        <text x="34" y="125" font-family="JetBrains Mono, monospace" font-size="14" fill="#d6e6f5">- solves real problems</text>
+        <text x="34" y="153" font-family="JetBrains Mono, monospace" font-size="14" fill="#d6e6f5">- opens new careers</text>
+        <text x="34" y="181" font-family="JetBrains Mono, monospace" font-size="14" fill="#d6e6f5">- a creative medium</text>
+        <text x="34" y="209" font-family="JetBrains Mono, monospace" font-size="14" fill="#d6e6f5">- automates the boring stuff</text>
+        <rect x="30" y="240" width="500" height="1" fill="#4CF3FF" opacity="0.12"/>
+        <text x="34" y="270" font-family="JetBrains Mono, monospace" font-size="13" fill="#6b83a8">// built by Orixa</text>
+        <rect x="34" y="292" width="230" height="10" rx="5" fill="#FFC24C" opacity="0.16"/>
+        <rect x="34" y="310" width="170" height="10" rx="5" fill="#4CF3FF" opacity="0.16"/>
+        <rect x="34" y="328" width="260" height="10" rx="5" fill="#FF3EA5" opacity="0.14"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid cols-3 reveal-group">
+    <div class="card" data-tag="01">
+      <span class="glyph">🧩</span>
+      <h3>Problem solving, upgraded</h3>
+      <p>Coding forces you to break big, messy problems into small, testable steps — a habit that carries over into everything else you do.</p>
+    </div>
+    <div class="card" data-tag="02">
+      <span class="glyph">💼</span>
+      <h3>Careers that keep evolving</h3>
+      <p>Software roles show up across nearly every industry now, from finance to farming, and the skill rarely goes stale — it just gets applied somewhere new.</p>
+    </div>
+    <div class="card" data-tag="03">
+      <span class="glyph">🎨</span>
+      <h3>A creative medium</h3>
+      <p>Code is also a canvas — for games, generative art, music tools, and interfaces nobody's built yet. Syntax is just the paintbrush.</p>
+    </div>
+    <div class="card" data-tag="04">
+      <span class="glyph">⚙️</span>
+      <h3>Automate the boring parts</h3>
+      <p>A short script can quietly save you hours a week — renaming files, pulling data, or gluing two tools together that were never meant to talk.</p>
+    </div>
+    <div class="card" data-tag="05">
+      <span class="glyph">🔬</span>
+      <h3>Understand your own world</h3>
+      <p>Nearly everything you touch — your phone, your car, your fridge — runs on code. Learning to read it demystifies the tech that surrounds you.</p>
+    </div>
+    <div class="card" data-tag="06">
+      <span class="glyph">🌍</span>
+      <h3>A genuinely global language</h3>
+      <p>A function works the same in Tokyo as it does in Toronto. Few skills let you collaborate this directly with people you've never met.</p>
+    </div>
+  </div>
+
+  <div class="section-head reveal">
+    <div class="kicker">perspectives</div>
+    <h2>What builders say about it</h2>
+  </div>
+  <div class="grid cols-2 reveal-group">
+    <div class="card">
+      <p class="quote">Steve Jobs argued that everyone should learn to program, because it teaches you how to think.
+        <cite>— paraphrased, Steve Jobs, co-founder of Apple</cite>
+      </p>
+    </div>
+    <div class="card">
+      <p class="quote">Grace Hopper, a pioneer of modern programming, believed the hardest part of coding wasn't the syntax — it was daring to try something no one had built before.
+        <cite>— paraphrased, Grace Hopper, computer scientist &amp; U.S. Navy rear admiral</cite>
+      </p>
+    </div>
+    <div class="card">
+      <p class="quote">Linus Torvalds has described programming as something that rewards you almost immediately — you write something, and then you get to watch it work.
+        <cite>— paraphrased, Linus Torvalds, creator of Linux</cite>
+      </p>
+    </div>
+    <div class="card">
+      <p class="quote">Octavia Estell Butler-inspired educators often note that code is one of the few crafts where a beginner's project and an expert's project can run on the very same machine.
+        <cite>— common sentiment in developer education circles</cite>
+      </p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="kicker">the honest part</div>
+    <h2>It's a skill, not a switch</h2>
+  </div>
+  <div class="card" style="max-width:760px;">
+    <p style="font-size:14px;">
+      None of this means coding is effortless — it isn't. You'll hit walls, chase typos for an hour,
+      and rewrite the same function five times. That struggle is the actual skill-building; the goal
+      on this site isn't to pretend otherwise, it's to make the climb a little more fun and a lot less
+      lonely. That's what the <a href="explore.html" style="color:var(--cyan); font-weight:700;">Explore &amp; Search</a>
+      page and the <a href="extras.html" style="color:var(--cyan); font-weight:700;">Extras</a> page are for.
+    </p>
+  </div>
+
+  <div class="vault reveal">
+    <div class="section-head" style="text-align:center;">
+      <div class="kicker">local cache // do not delete</div>
+      <h2>Some frames from the feed</h2>
+    </div>
+    <div class="vault-grid">
+      <div class="vault-item">
+        <img data-key="atom" alt="Silhouette holding a glowing atom, surrounded by mathematical formulas">
+        <div class="vault-cap">
+          <span class="vtag">IMG_01 · logic</span>
+          <h4>The Atom</h4>
+          <p>Every program starts as an idea built on the same rules as physics — atoms of logic, stacked into something bigger.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="hand" alt="A human hand reaching toward a glowing hand made of stars and circuitry">
+        <div class="vault-cap">
+          <span class="vtag">IMG_02 · interface</span>
+          <h4>The Handshake</h4>
+          <p>The exact handoff this whole site is built around — a human hand meeting something made entirely of code.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="eye" alt="A cybernetic eye embedded in a glowing circuit-board cityscape">
+        <div class="vault-cap">
+          <span class="vtag">IMG_03 · surveillance</span>
+          <h4>The Watching Eye</h4>
+          <p>Data, security, and the quiet stream of information running underneath every site you've ever opened.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="hacker" alt="Silhouette of a person at a desk facing a wall of glowing monitors and data">
+        <div class="vault-cap">
+          <span class="vtag">IMG_04 · the operator</span>
+          <h4>The Operator</h4>
+          <p>One person, a wall of screens, a stream of data — what "hacking and coding" actually looks like from the chair.</p>
+        </div>
+      </div>
+    </div>
+    <p class="vault-note">Baked straight into the page as <b>data</b> — this gallery keeps working even if the original picture files are deleted from your computer.</p>
+  </div>
+
+  <div class="globe-section reveal">
+    <div class="section-head" style="text-align:center;">
+      <div class="kicker">the ripple effect</div>
+      <h2>Code doesn't stay local</h2>
+    </div>
+    <p class="sub" style="max-width:560px; margin:0 auto;">The reasons to learn all scale the same way — one skill, applied by millions of people, touching almost every machine on the planet.</p>
+    <div class="globe-wrap amber">
+      <div class="globe-glow"></div>
+      <div class="globe-spin">
+        <div class="ring m1"></div><div class="ring m2"></div><div class="ring m3"></div>
+        <div class="ring m4"></div><div class="ring m5"></div><div class="ring m6"></div>
+        <div class="ring p1"></div><div class="ring p2"></div><div class="ring p3"></div>
+        <div class="ring p4"></div><div class="ring p5"></div>
+        <div class="globe-core"></div>
+      </div>
+      <div class="globe-overlay">
+        <svg viewBox="0 0 380 380">
+          <path d="M60,150 Q190,40 320,120" />
+          <path d="M70,270 Q190,340 300,250" />
+          <path d="M40,200 Q190,150 340,190" />
+          <path d="M120,60 Q190,190 260,320" />
+        </svg>
+        <div class="node" style="left:16%; top:38%;"></div>
+        <div class="node" style="left:84%; top:30%;"></div>
+        <div class="node" style="left:20%; top:70%;"></div>
+        <div class="node" style="left:78%; top:66%;"></div>
+        <div class="node" style="left:50%; top:14%;"></div>
+        <div class="node" style="left:50%; top:86%;"></div>
+      </div>
+    </div>
+    <p class="globe-caption">That's really why it matters — <b>whatever you build gets a global reach for free.</b> The same function runs identically whether it's called from a laptop in your room or a server on another continent.</p>
+  </div>
+</div>
+
+<div class="lightbox">
+  <div class="lightbox-close">close ✕</div>
+  <img src="" alt="">
+</div>
+
+<footer>
+  <div>
+    <div class="f-brand">ORIXA<span>::</span>root</div>
+    <p>Built as a love letter to the command line — matrix rain, 3D tilt effects,
+      and every coding resource you actually need.</p>
+  </div>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="importance.html">Why Code</a>
+    <a href="explore.html">Explore</a>
+    <a href="extras.html">Extras</a>
+  </div>
+</footer>
+<div class="watermark">crafted by <b>Orixa</b></div>
+
+<script src="assets.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

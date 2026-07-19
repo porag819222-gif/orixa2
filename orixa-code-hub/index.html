@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORIXA :: Unlimited Fun With Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="boot-screen">
+  <div class="boot-lines">
+    <div>&gt; booting <b>ORIXA::root</b></div>
+    <div>&gt; mounting <i>/dev/curiosity</i> ...</div>
+    <div>&gt; decrypting page assets ...</div>
+    <div>&gt; welcome back, operator.</div>
+  </div>
+  <div class="boot-bar"><span></span></div>
+</div>
+
+<div class="cursor-glow"></div>
+
+<canvas id="matrix"></canvas>
+<div class="vignette"></div>
+<div class="scanlines"></div>
+
+<header class="topnav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>ORIXA<span>::</span>root</div>
+    <nav class="links">
+      <a href="index.html" class="active">Home</a>
+      <a href="importance.html">Why Code</a>
+      <a href="explore.html">Explore &amp; Search</a>
+      <a href="extras.html">Extras</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" style="text-align:center; max-width:900px; margin:6vh auto 0;">
+    <div class="eyebrow">unlimited fun with hacking &amp; code</div>
+    <h1 class="display">UNLIMITED<br><span style="color:var(--cyan)">FUN.EXE</span></h1>
+    <p class="sub" style="margin:0 auto 34px;">
+      A playground for anyone who loves the glow of a terminal —
+      <b>beginners, builders, and certified keyboard wizards alike.</b>
+      Tilt the cards, explore the terminal, then dig into four pages
+      built for one thing: falling in love with code.
+    </p>
+    <div class="cta-row" style="justify-content:center;">
+      <a class="btn primary" href="explore.html">Search the code-verse ▶</a>
+      <a class="btn ghost" href="importance.html">Why coding matters</a>
+    </div>
+  </section>
+
+  <div class="hero-visual" style="margin-top:8vh;">
+    <svg class="mockup" viewBox="0 0 560 380" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+        <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d1526"/>
+          <stop offset="100%" stop-color="#080d18"/>
+        </linearGradient>
+      </defs>
+      <circle class="glow-blob" cx="450" cy="70" r="120" fill="#4CF3FF" filter="url(#blur1)" opacity="0.35"/>
+      <circle class="glow-blob" cx="80" cy="330" r="100" fill="#FF3EA5" filter="url(#blur1)" opacity="0.28"/>
+
+      <rect x="10" y="10" width="540" height="360" rx="14" fill="url(#winGrad)" stroke="#4CF3FF" stroke-opacity="0.25"/>
+      <rect x="10" y="10" width="540" height="38" rx="14" fill="#0f1a2e"/>
+      <rect x="10" y="34" width="540" height="14" fill="#0f1a2e"/>
+      <circle cx="34" cy="29" r="6" fill="#ff5f56"/>
+      <circle cx="54" cy="29" r="6" fill="#ffbd2e"/>
+      <circle cx="74" cy="29" r="6" fill="#27c93f"/>
+      <text x="280" y="34" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#6b83a8">orixa.js</text>
+
+      <text x="34" y="90" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#FF3EA5">function</tspan><tspan> orixa() {</tspan></text>
+      <text x="34" y="120" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#FF3EA5">  const</tspan><tspan> vibe = </tspan><tspan fill="#FFC24C">"unlimited"</tspan><tspan>;</tspan></text>
+      <text x="34" y="150" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#FF3EA5">  return</tspan><tspan> vibe.</tspan><tspan fill="#4CF3FF">toUpperCase</tspan><tspan>();</tspan></text>
+      <text x="34" y="180" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5">}</text>
+
+      <text x="34" y="220" font-family="JetBrains Mono, monospace" font-size="15" fill="#d6e6f5"><tspan fill="#4CF3FF">console</tspan><tspan>.</tspan><tspan fill="#4CF3FF">log</tspan><tspan>(orixa());</tspan></text>
+
+      <rect x="30" y="250" width="500" height="1" fill="#4CF3FF" opacity="0.12"/>
+      <text x="34" y="280" font-family="JetBrains Mono, monospace" font-size="13" fill="#6b83a8">// built by Orixa</text>
+      <rect x="34" y="300" width="220" height="10" rx="5" fill="#4CF3FF" opacity="0.18"/>
+      <rect x="34" y="318" width="160" height="10" rx="5" fill="#FF3EA5" opacity="0.18"/>
+      <rect x="34" y="336" width="260" height="10" rx="5" fill="#FFC24C" opacity="0.14"/>
+    </svg>
+  </div>
+
+  <div class="section-head reveal" style="text-align:center; margin-top:14vh;">
+    <div class="kicker">what's inside</div>
+    <h2>Four pages. Zero filler.</h2>
+  </div>
+  <div class="grid cols-3 reveal-group">
+    <a class="card" href="importance.html" data-tag="01">
+      <span class="glyph">🧠</span>
+      <h3>Why Code Matters</h3>
+      <p>The case for learning to code — problem solving, careers, creativity, and leverage over machines.</p>
+    </a>
+    <a class="card" href="explore.html" data-tag="02">
+      <span class="glyph">🔎</span>
+      <h3>Explore &amp; Search</h3>
+      <p>A terminal-style search bar that surfaces real docs, courses, and tools — results shown right on the page.</p>
+    </a>
+    <a class="card" href="extras.html" data-tag="03">
+      <span class="glyph">✨</span>
+      <h3>Extras</h3>
+      <p>Fun history, shortcut cheat-sheets, and learning roadmaps for frontend, backend, data, and mobile.</p>
+    </a>
+  </div>
+
+  <div class="vault reveal">
+    <div class="section-head" style="text-align:center;">
+      <div class="kicker">local cache // do not delete</div>
+      <h2>Some frames from the feed</h2>
+    </div>
+    <div class="vault-grid">
+      <div class="vault-item">
+        <img data-key="atom" alt="Silhouette holding a glowing atom, surrounded by mathematical formulas">
+        <div class="vault-cap">
+          <span class="vtag">IMG_01 · logic</span>
+          <h4>The Atom</h4>
+          <p>Every program starts as an idea built on the same rules as physics — atoms of logic, stacked into something bigger.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="hand" alt="A human hand reaching toward a glowing hand made of stars and circuitry">
+        <div class="vault-cap">
+          <span class="vtag">IMG_02 · interface</span>
+          <h4>The Handshake</h4>
+          <p>The exact handoff this whole site is built around — a human hand meeting something made entirely of code.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="eye" alt="A cybernetic eye embedded in a glowing circuit-board cityscape">
+        <div class="vault-cap">
+          <span class="vtag">IMG_03 · surveillance</span>
+          <h4>The Watching Eye</h4>
+          <p>Data, security, and the quiet stream of information running underneath every site you've ever opened.</p>
+        </div>
+      </div>
+      <div class="vault-item">
+        <img data-key="hacker" alt="Silhouette of a person at a desk facing a wall of glowing monitors and data">
+        <div class="vault-cap">
+          <span class="vtag">IMG_04 · the operator</span>
+          <h4>The Operator</h4>
+          <p>One person, a wall of screens, a stream of data — what "hacking and coding" actually looks like from the chair.</p>
+        </div>
+      </div>
+    </div>
+    <p class="vault-note">Baked straight into the page as <b>data</b> — this gallery keeps working even if the original picture files are deleted from your computer.</p>
+  </div>
+
+  <div class="globe-section reveal">
+    <div class="section-head" style="text-align:center;">
+      <div class="kicker">the ripple effect</div>
+      <h2>Code doesn't stay local</h2>
+    </div>
+    <p class="sub" style="max-width:560px; margin:0 auto;">Every script, every exploit, every deploy fans out across a planet of connected machines — this is roughly the shape of that reach.</p>
+    <div class="globe-wrap cyan">
+      <div class="globe-glow"></div>
+      <div class="globe-spin">
+        <div class="ring m1"></div><div class="ring m2"></div><div class="ring m3"></div>
+        <div class="ring m4"></div><div class="ring m5"></div><div class="ring m6"></div>
+        <div class="ring p1"></div><div class="ring p2"></div><div class="ring p3"></div>
+        <div class="ring p4"></div><div class="ring p5"></div>
+        <div class="globe-core"></div>
+      </div>
+      <div class="globe-overlay">
+        <svg viewBox="0 0 380 380">
+          <path d="M60,150 Q190,40 320,120" />
+          <path d="M70,270 Q190,340 300,250" />
+          <path d="M40,200 Q190,150 340,190" />
+          <path d="M120,60 Q190,190 260,320" />
+        </svg>
+        <div class="node" style="left:16%; top:38%;"></div>
+        <div class="node" style="left:84%; top:30%;"></div>
+        <div class="node" style="left:20%; top:70%;"></div>
+        <div class="node" style="left:78%; top:66%;"></div>
+        <div class="node" style="left:50%; top:14%;"></div>
+        <div class="node" style="left:50%; top:86%;"></div>
+      </div>
+    </div>
+    <p class="globe-caption">A rough sketch of scale — <b>coding and hacking don't stay confined to one machine.</b> A script written in one time zone can be running, spreading, or breaking things in dozens of others before the day is out.</p>
+  </div>
+</div>
+
+<div class="lightbox">
+  <div class="lightbox-close">close ✕</div>
+  <img src="" alt="">
+</div>
+
+<footer>
+  <div>
+    <div class="f-brand">ORIXA<span>::</span>root</div>
+    <p>Built as a love letter to the command line — matrix rain, 3D tilt effects,
+      and every coding resource you actually need.</p>
+  </div>
+  <div class="f-links">
+    <a href="index.html">Home</a>
+    <a href="importance.html">Why Code</a>
+    <a href="explore.html">Explore</a>
+    <a href="extras.html">Extras</a>
+  </div>
+</footer>
+<div class="watermark">crafted by <b>Orixa</b></div>
+
+<script src="assets.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
